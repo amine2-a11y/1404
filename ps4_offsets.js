@@ -646,7 +646,7 @@ PS4["14.00"] = Object.assign({}, PS4["13.52"], {
  * GADGET-BAD <name> rather than running on a wrong address. afterglow checks
  * all 14 libc gadgets and the HOST room the same way.
  *
- * The kernel addresses are derived, not inherited -- they live in amine.js
+ * The kernel addresses are derived, not inherited -- they live in afterglow.js
  * and they are the only ones written without a check.
  */
 PS4["14.02"] = Object.assign({}, PS4["14.00"], {

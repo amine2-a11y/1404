@@ -163,7 +163,7 @@ function start() {
     }
   } catch (e) {}
   /* Not a refusal -- a bounded wait, and offline none at all. */
-  if (cacheBusy()) {
+  if (!offline() && cacheBusy()) {
     waitingForCache = true;
     countEl.textContent = "waiting for the cache";
     cacheNote();
@@ -196,8 +196,6 @@ function stopClock() {
   }
   countEl.textContent = "";
 }
-
-window.addEventListener("pagehide", stopClock);
 
 function startClock() {
   var left = AUTOSTART_SECONDS;
