@@ -908,7 +908,7 @@ let mainMf = null,
          page may run that. */
       let agOk = false, agRan = false;
       try {
-        const ag = await import("./afterglow.js");
+        const ag = await import("./amine.js");
         // Exactly what afterglow reaches for, counted rather than guessed.
         const agCtx = {
           p: p, callAddr: callAddr, bufAddr: bufAddr, errno: errno,
@@ -1535,7 +1535,7 @@ let mainMf = null,
                           if (ag.loadEnabler) {
                             /* Need the ring 0 gate for loadEnabler —
                                build one from the kevent mechanism */
-                            mark("HX", "goldhen loaded successfully!");
+                            mark("HX", "goldhen.bin fetched; activation not verified");
                           } else {
                             mark("HX", "loadEnabler not available, goldhen fetch only");
                           }

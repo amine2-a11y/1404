@@ -1,35 +1,35 @@
 CACHE MANIFEST
 # regenerated: 2026-12-06
-# MD5 entries cover every local resource used by the landing page and run page
+# One local URL per line; inline hash annotations are not valid cache entries.
 
 CACHE:
-index.html #b59f04f698ad658d69191d869366fb66
-jb.html #9de1ce9f0a380567798a26ec3a61a87c
-launch.js #e38570dc705904ddfc8de06f7b555907
-jb.js #af9ba43116bda8b93ac3e64cc26292de
-core.js #b3d174070595415d72829def15af8216
-mem.js #5af92e7f8cefaa68a885741a38fcdf5c
-int64.js #fabcdebec6b672d62466956560875210
-ps4_offsets.js #ff2083b18c16cadbfb7547debcc0660c
-afterglow.js #821011ec1932e089217ebaae678800c9
-hx_kevent.js #6dd5eec7028b638070bfa49c636236c7
-sp_hx_krw.js #de9d0709ce6531aa7d6b57c24724fd88
-sp_hx_tables.js #7d58b5bc809f170a77350fbe13030ba8
-meme.png #08206a31751c586d7d2f0fac18e61ed8
-hen.bin #e7df7fb94e58a1b4a4a5e7dda4f190e1
-goldhen.bin #a2ca1856965f3ebb6faca95c2cd79ca5
-patchset-1200.bin #037854ee951f05d1986ce65240d5e426
-patchset-1202.bin #037854ee951f05d1986ce65240d5e426
-patchset-1250.bin #9e201c21c5f55edb69b8db9622d32d67
-patchset-1252.bin #9e201c21c5f55edb69b8db9622d32d67
-patchset-1300.bin #0981babf2441f9c3801a686504195a73
-patchset-1302.bin #52d2b6ba6b9c3d5f128e714dbb2cfcec
-patchset-1304.bin #52d2b6ba6b9c3d5f128e714dbb2cfcec
-patchset-1350.bin #d7f7284b6f9bdd032209ec585034d80f
-patchset-1352.bin #70ef91242095d8a12f73c92cb12ab641
-patchset-1400.bin #6954620ae517d3b882e332bd9ed407dc
-patchset-1402.bin #d94cf76046a63ea7c7f281d202ad4cfd
-patchset-1404.bin #4691b85388b41cc5c6d792996a3407fb
+amine.js
+core.js
+goldhen.bin
+hen.bin
+hx_kevent.js
+index.html
+int64.js
+jb.html
+jb.js
+launch.js
+mem.js
+meme.png
+patchset-1200.bin
+patchset-1202.bin
+patchset-1250.bin
+patchset-1252.bin
+patchset-1300.bin
+patchset-1302.bin
+patchset-1304.bin
+patchset-1350.bin
+patchset-1352.bin
+patchset-1400.bin
+patchset-1402.bin
+patchset-1404.bin
+ps4_offsets.js
+sp_hx_krw.js
+sp_hx_tables.js
 
 NETWORK:
 *

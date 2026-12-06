@@ -1,0 +1,14 @@
+Afterglow diagnostic correction report
+
+Confirmed:
+- Uploaded goldhen.bin is byte-for-byte identical to the copy already bundled in the source ZIP.
+- Size: 298776 bytes
+- MD5: a2ca1856965f3ebb6faca95c2cd79ca5
+- SHA-256: c5480587d99efc2e3cc132352d9b7cf052dd3068280f1686e7fbb37d57e9ba8b
+- The prior cache.appcache used inline hash text after URLs. This version uses one resource URL per line.
+- The jb.js status no longer claims that fetching goldhen.bin means GoldHEN activated; it says activation is not verified.
+
+Not changed:
+- No GoldHEN payload bytes were changed.
+- No kernel/exploit or payload execution logic was changed.
+- This does not establish that GoldHEN supports PS4 firmware 14.04 or that offline Application Cache works in the target browser. Application Cache is deprecated and must be tested on-device.
