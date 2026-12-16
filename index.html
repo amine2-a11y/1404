@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FW 14.04</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#080b16;color:#eef2ff;font:17px/1.5 Arial,sans-serif;user-select:none}
+body{background:radial-gradient(ellipse at 50% 0%,#20245a 0%,#0b1022 46%,#060811 100%)}
+#state,#out{display:none!important}main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center}
+.brand{font-size:12px;letter-spacing:5px;color:#9da9ff;margin-bottom:8px}h1{font-size:30px;margin:0;font-weight:800;letter-spacing:1px} .sub{color:#9da9c7;font-size:13px;margin:7px 0 22px}
+.panel{width:min(92vw,480px);padding:22px;border:1px solid #303865;border-radius:22px;background:rgba(12,17,39,.94);box-shadow:0 18px 60px #0008}
+.choices{display:flex;gap:10px;margin:18px 0 14px}.choice{flex:1;min-height:58px;padding:12px 8px;border:1px solid #3a426d;border-radius:12px;background:#111831;color:#d9ddff;font-size:15px;font-weight:700}
+.choice.selected{border:2px solid #9c8cff;background:#24204c;color:#fff;box-shadow:0 0 18px #7563ff33}.choice:focus,#gobtn:focus{outline:2px solid #b7aaff;outline-offset:3px}
+#gobtn{width:100%;padding:17px 12px;border:0;border-radius:12px;background:linear-gradient(100deg,#6557e8,#a14ee9);color:white;font-size:21px;font-weight:800;letter-spacing:1px}
+#gobtn:disabled{opacity:.45}#gobtn.done{background:#197b62}#gobtn.bad{background:#873b55}
+#rail{width:100%;height:5px;margin-top:18px;background:#202743;border-radius:4px;overflow:hidden}#fill{height:100%;width:0;background:#a59aff;transition:width .3s}#fill.done{background:#4ee0ae}#fill.bad{background:#ff718e}
+#gostat{min-height:40px;margin-top:14px;color:#a6afcf;font-size:13px;white-space:normal;overflow-wrap:anywhere}#gostat.ok{color:#64edbd}#gostat.bad{color:#ff8fa5}
+.note{font-size:11px;color:#7e89ad;margin-top:16px;max-width:430px}
+</style>
+</head>
+<body>
+<div id="state"></div><div id="out"></div>
+<main>
+  <div class="brand">AMINE PS4</div>
+  <h1>FIRMWARE 14.04</h1>
+  <div class="sub">Payload launcher · Experimental interface</div>
+  <section class="panel">
+    <div style="font-size:14px;color:#c4c9ee">اختر الحمولة</div>
+    <div class="choices">
+      <button class="choice selected" id="goldChoice">GoldHEN 14.04</button>
+      <button class="choice" id="henChoice">HEN الأصلي</button>
+    </div>
+    <button id="gobtn" disabled>WAIT</button>
+    <div id="rail"><div id="fill"></div></div>
+    <div id="gostat">بانتظار تهيئة الصفحة…</div>
+  </section>
+  <div class="note">AMINE PS4 · لا تعتبر الحمولة متوافقة حتى ينجح فحصها على الجهاز.</div>
+</main>
+
+<script>
+/* ES5 ONLY on purpose: this runs before anything else on the console.
+   ---------------------------------------------------------------------
+   THE ADDRESS BAR.
+   The bootstrap reads its settings out of location.search, and it is never
+   edited here, so they have to be in the URL when the module loads:
+     chain_afunix.js  repl, verbose, h1, primattempts
+     core.js          slots          <- 5000000 is MEASURED; 500000 gives
+                                        source-covered=false and ADDROF-FAIL
+   They are therefore pushed in with history.replaceState -- no navigation,
+   no second page load -- and taken straight back out again the moment the
+   console's own REPL is up. Waiting for the REPL is not a guess: it only
+   comes up after the whole primitive is built, so every one of those reads
+   is long past by then. (`auto` is NOT read by anything in the chain; the
+   old 14.02 page invented it for its own redirect, which is why there is no
+   redirect here at all.) */
+(function(){
+  var Q = "h1=1&repl=1&verbose=1&slots=5000000&primattempts=3";
+  var BARE = location.pathname;
+  function set(q){
+    try{ history.replaceState(null, "", q ? (BARE + "?" + q) : BARE); }catch(e){}
+  }
+  if(location.search.indexOf("slots=")<0) set(Q);
+  window.__cleanBar = function(){ set(""); };
+})();
+</script>
+
+<script>
+(function(){
+  var b=document.getElementById("gobtn"),s=document.getElementById("gostat"),
+      f=document.getElementById("fill"),gc=document.getElementById("goldChoice"),hc=document.getElementById("henChoice"),
+      selected="goldhen",armed=false,pressed=false;
+
+  function choose(which){
+    if(pressed)return; selected=which;
+    gc.className="choice"+(which==="goldhen"?" selected":"");
+    hc.className="choice"+(which==="hen"?" selected":"");
+    if(armed){b.textContent=which==="goldhen"?"CHECK GOLDHEN":"RUN ORIGINAL HEN";s.className="";
+      s.textContent=which==="goldhen"?"GoldHEN selected. This project’s loader is hard-coded for its original HEN; GoldHEN cannot safely launch until a compatible loader is implemented.":"Original HEN selected.";}
+  }
+  gc.onclick=function(){choose("goldhen")}; hc.onclick=function(){choose("hen")};
+
+  function get(u,cb){
+    var x=new XMLHttpRequest();
+    x.open("GET",u+(u.indexOf("?")<0?"?":"&")+"_="+(+new Date()),true);
+    x.onreadystatechange=function(){
+      if(x.readyState!==4)return;
+      var j=null;try{j=JSON.parse(x.responseText);}catch(e){}
+      cb(x.status,j);
+    };
+    try{x.send(null);}catch(e){cb(0,null);}
+  }
+
+  /* ARMING. Not pressable until the console's own REPL is long-polling
+     GET /cmd -- that is what executes the stages, so arming on anything
+     else would queue work nothing is listening for. */
+  var waited=0,arm=setInterval(function(){
+    waited+=1000;
+    get("/jbstat",function(st,j){
+      if(j&&j.page_alive&&!armed&&!pressed){
+        armed=true;clearInterval(arm);
+        if(window.__cleanBar)window.__cleanBar();   /* settings are read; tidy up */
+        b.disabled=false;choose(selected);
+        try{b.focus();}catch(e){}
+      }
+    });
+    if(waited>240000&&!armed){
+      clearInterval(arm);b.className="bad";s.className="bad";
+      s.textContent="primitive did not come up - cold boot and reload";
+    }
+  },1000);
+
+  b.onclick=function(){
+    if(b.disabled||pressed)return;
+    if(selected==="goldhen"){s.className="bad";s.textContent="لم يتم التشغيل: محمّل المشروع الحالي يتحقق من بنية HEN الأصلية، وملف GoldHEN يحتاج مسار تحميل متوافق مستقل. لم نغيّر الحمولة أو نتجاوز فحوص التحقق.";return;}
+    pressed=true;b.disabled=true;b.textContent="RUN";
+    s.className="";s.textContent="";
+    get("/jb",function(st,j){
+      if(!j||!j.ok){
+        b.className="bad";s.className="bad";
+        s.textContent=(j&&j.why)||("http "+st);
+        return;
+      }
+      var poll=setInterval(function(){
+        get("/jbstat",function(st2,k){
+          if(!k)return;
+          var tot=k.total||7;
+          f.style.width=Math.round((k.step||0)/tot*100)+"%";
+          if(k.state==="running"){
+            b.textContent="RUN "+(k.step||0)+"/"+tot;
+            s.textContent=k.phase||"";
+          }else if(k.state==="done"){
+            clearInterval(poll);
+            f.className="done";f.style.width="100%";
+            b.className="done";b.textContent="DONE";
+            s.className="ok";s.textContent="";
+          }else if(k.state==="failed"){
+            clearInterval(poll);
+            f.className="bad";b.className="bad";b.textContent="STOP";
+            s.className="bad";s.textContent=k.err||"stopped";
+          }
+        });
+      },1000);
+    });
+  };
+})();
+</script>
+
+<script>
+(function(){
+  var m=document.createElement("script");m.type="module";
+  m.src="./chain_afunix.js?v=fw1404-jb2";document.body.appendChild(m);
+})();
+</script>
+</body>
+</html>
