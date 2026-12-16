@@ -1,0 +1,6 @@
+AMINE PS4 — PS4 9.00 integration
+
+The 9.00 module files were copied from the supplied 22-main.zip folder 22-main/900/ into p1-main/900/.
+The main firmware selector recognizes firmware 9.00 and routes to 900/index.html.
+Open the 9.00 module online once so its own PSFree/Lapse cache can populate before testing offline.
+Not hardware-tested: successful exploit, GoldHEN injection, and offline behavior must be verified on a PS4 9.00 console.
